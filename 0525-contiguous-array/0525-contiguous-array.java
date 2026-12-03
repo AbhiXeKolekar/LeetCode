@@ -12,16 +12,12 @@ class Solution {
 
             int diff = ones - zeros;
 
-            if(diff == 0){
-                res = Math.max(res, i + 1);
-            }
+            if(diff == 0) res = Math.max(res, i + 1);
 
             if(map.containsKey(diff)){
-                res = Math.max(res, i - map.get(diff));
+                res = Math.max(res,i - map.get(diff));
             }
-            else{
-                map.put(diff, i);
-            }
+            else map.put(diff, i);
         }
         return res;
     }
