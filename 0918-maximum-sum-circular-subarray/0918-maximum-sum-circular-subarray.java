@@ -6,16 +6,16 @@ class Solution {
             totalSum += nums[i];
         }
 
-        int currentSumMin = nums[0];
-        int currentSumMax = nums[0];
+        int currentMin = nums[0];
+        int currentMax = nums[0];
         int minSum = nums[0];
         int maxSum = nums[0];
 
         for(int i = 1; i < nums.length; i++){
-            currentSumMin = Math.min(nums[i], currentSumMin + nums[i]);
-            minSum = Math.min(minSum, currentSumMin);
-            currentSumMax = Math.max(nums[i], currentSumMax + nums[i]);
-            maxSum = Math.max(maxSum, currentSumMax);
+            currentMin = Math.min(nums[i], currentMin + nums[i]);
+            minSum = Math.min(minSum, currentMin);
+            currentMax = Math.max(nums[i], currentMax + nums[i]);
+            maxSum = Math.max(maxSum, currentMax);
         }
 
         if(maxSum < 0) return maxSum;
